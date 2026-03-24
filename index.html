@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Hand Draw AR</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Dependencies for MediaPipe Hands -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Hidden video element to capture webcam -->
+        <video id="videoElement" autoplay playsinline></video>
+        
+        <!-- Canvas for persisting draw strokes -->
+        <canvas id="drawingCanvas"></canvas>
+        
+        <!-- Canvas for particles, skeleton, and UI overlay (cleared every frame) -->
+        <canvas id="uiCanvas"></canvas>
+
+        <div id="instructions">
+            <h2>Neon Draw ✨</h2>
+            <p><strong>Point</strong> with your index finger to draw.</p>
+            <p><strong>Pinch a shape</strong> to grab and move it around.</p>
+            <p><strong>Pinch empty space</strong> to change color.</p>
+            <p><strong>Undo button</strong> (or press 'Z') to undo.</p>
+            <p>Hold your hand up to the camera to begin!</p>
+        </div>
+    </div>
+    
+    <script src="main.js"></script>
+</body>
+</html>
